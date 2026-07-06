@@ -5,7 +5,7 @@ void	perform_work_cycle(t_coder *coder)
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is compiling\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is compiling\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_compile * 1000);
 	}
@@ -13,14 +13,14 @@ void	perform_work_cycle(t_coder *coder)
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is debugging\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is debugging\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_debug * 1000);
 	}
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is refactoring\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is refactoring\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_refactor * 1000);
 	}
@@ -99,8 +99,8 @@ int	take_dongles_and_log(t_coder *coder)
 	coder->last_compile_start_ms = get_time_now(coder);
 	pthread_mutex_unlock(&coder->sim->stop_mutex);
 	pthread_mutex_lock(&coder->sim->print_mutex);
-	printf("%ld %d has taken a dongle\n", get_time_now(coder), coder->id);
-	printf("%ld %d has taken a dongle\n", get_time_now(coder), coder->id);
+	printf("%ld Coder %d has taken a dongle\n", get_time_now(coder), coder->id);
+	printf("%ld Coder %d has taken a dongle\n", get_time_now(coder), coder->id);
 	pthread_mutex_unlock(&coder->sim->print_mutex);
 	return (1);
 }

@@ -30,7 +30,7 @@ static int	is_burned(t_simulation *sim, int i)
 	sim->stop = 1;
 	pthread_mutex_unlock(&sim->stop_mutex);
 	pthread_mutex_lock(&sim->print_mutex);
-	printf("%ld %d burned out\n", get_time_now(&sim->coders[i]), sim->coders[i].id);
+	printf("%ld Coder %d burned out\n", get_time_now(&sim->coders[i]), sim->coders[i].id);
 	pthread_mutex_unlock(&sim->print_mutex);
 	return (1);
 }

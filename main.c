@@ -6,32 +6,6 @@ void	ft_error(void)
 	exit(1);
 }
 
-int	ft_strcmp(const char *s1, const char *s2)
-{
-	while (*s1 && *s2 && *s1 == *s2)
-	{
-		s1++;
-		s2++;
-	}
-	return (*s1 - *s2);
-}
-
-int	ft_atoi(const char *ptr)
-{
-	int		sign;
-	long	res;
-
-	sign = 1;
-	res = 0;
-	while (*ptr == 32 || (*ptr >= 9 && *ptr <= 13))
-		ptr++;
-	if (*ptr == '-' || *ptr == '+')
-		sign = (*ptr++ == '-') ? -1 : 1;
-	while (*ptr >= '0' && *ptr <= '9')
-		res = res * 10 + (*ptr++ - 48);
-	return ((int)(res * sign));
-}
-
 char	*ft_strdup(const char *source)
 {
 	int		len;

@@ -20,21 +20,24 @@ static int	is_valid_number(char *str)
 
 static int	check_scheduler(char *str)
 {
-	return (ft_strcmp(str, "fifo") == 0 || ft_strcmp(str, "edf") == 0);
+	return (strcmp(str, "fifo") == 0 || strcmp(str, "edf") == 0);
 }
 
 static void	validate_args(char **params)
 {
 	int	i;
-	int	num;
+	int	num, nm;
 
 	i = 0;
 	while (i < 7)
 	{
 		if (!is_valid_number(params[i]))
 			ft_error();
-		num = ft_atoi(params[i]);
-		if (num < 1)
+		nm = atoi(params[0]);
+		if (nm < 1)
+			ft_error();
+		num = atoi(params[i]);
+		if (num < 0)
 			ft_error();
 		i++;
 	}
@@ -44,13 +47,13 @@ static void	validate_args(char **params)
 
 static void	fill_config(char **params, t_config *cfg)
 {
-	cfg->number_of_coders = ft_atoi(params[0]);
-	cfg->time_to_burnout = ft_atoi(params[1]);
-	cfg->time_to_compile = ft_atoi(params[2]);
-	cfg->time_to_debug = ft_atoi(params[3]);
-	cfg->time_to_refactor = ft_atoi(params[4]);
-	cfg->number_of_compiles_required = ft_atoi(params[5]);
-	cfg->dongle_cooldown = ft_atoi(params[6]);
+	cfg->number_of_coders = atoi(params[0]);
+	cfg->time_to_burnout = atoi(params[1]);
+	cfg->time_to_compile = atoi(params[2]);
+	cfg->time_to_debug = atoi(params[3]);
+	cfg->time_to_refactor = atoi(params[4]);
+	cfg->number_of_compiles_required = atoi(params[5]);
+	cfg->dongle_cooldown = atoi(params[6]);
 	cfg->scheduler = ft_strdup(params[7]);
 }
 

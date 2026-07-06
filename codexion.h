@@ -68,8 +68,6 @@ typedef struct s_simulation
 
 void			parse_args(int argc, char **argv, t_config *arguments);
 void			ft_error(void);
-int				ft_strcmp(const char *s1, const char *s2);
-int				ft_atoi(const char *ptr);
 char			*ft_strdup(const char *source);
 void			start_simulation(t_simulation *sim);
 void			*coder_routine(void *arg);

@@ -116,7 +116,7 @@ void	single_coder(t_simulation *sim)
 	usleep(coder->config->time_to_burnout * 1000);
 	now = get_time_now(coder);
 	pthread_mutex_lock(&sim->print_mutex);
-	printf("%ld %d burned out\n", now, coder->id);
+	printf("%ld Coder %d burned out\n", now, coder->id);
 	pthread_mutex_unlock(&sim->print_mutex);
 	cleanup_sim(sim);
 }
