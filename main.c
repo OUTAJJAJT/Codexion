@@ -1,8 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 18:15:03 by hiouzddo          #+#    #+#             */
+/*   Updated: 2026/07/06 18:30:23 by hiouzddo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 void	ft_error(void)
 {
-	write(2, "Error\n", 6);
 	exit(1);
 }
 
@@ -29,7 +40,7 @@ char	*ft_strdup(const char *source)
 
 int	main(int argc, char **argv)
 {
-	t_config	args;
+	t_config		args;
 	t_simulation	sim;
 
 	if (argc < 2)

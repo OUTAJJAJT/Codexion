@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/08 11:41:27 by hiouzddo          #+#    #+#             */
+/*   Updated: 2026/07/08 11:41:28 by hiouzddo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CODEXION_H
 # define CODEXION_H
 
@@ -31,13 +43,13 @@ typedef struct s_config
 
 typedef struct s_coder
 {
-	int			id;
-	int			compile_count;
-	long		last_compile_start_ms;
-	int			is_working;
-	t_config	*config;
-	int			left_dongle_index;
-	int			right_dongle_index;
+	int				id;
+	int				compile_count;
+	int				is_working;
+	long			last_compile_start_ms;
+	t_config		*config;
+	int				left_dongle_index;
+	int				right_dongle_index;
 	t_simulation	*sim;
 }	t_coder;
 
@@ -66,22 +78,28 @@ typedef struct s_simulation
 	pthread_t		monitor_thread;
 }	t_simulation;
 
-void			parse_args(int argc, char **argv, t_config *arguments);
-void			ft_error(void);
-char			*ft_strdup(const char *source);
-void			start_simulation(t_simulation *sim);
-void			*coder_routine(void *arg);
-void			*monitor_routine(void *arg);
-long			get_time_now(t_coder *coder);
-int				is_stopped(t_coder *coder);
-void			check_burnout(t_simulation *sim);
-void			perform_work_cycle(t_coder *coder);
-void			release_dongles(t_coder *coder);
-int				take_dongles_and_log(t_coder *coder);
-int				heap_push(t_dongle *d, int coder_id, long priority);
-t_waitnode		*heap_peek_min(t_dongle *d);
-int				heap_pop_min(t_dongle *d);
-void			single_coder(t_simulation *sim);
-long			get_time_now(t_coder *coder);
+void		parse_args(int argc, char **argv, t_config *arguments);
+void		ft_error(void);
+int			ft_strcmp(const char *s1, const char *s2);
+int			ft_atoi(const char *ptr);
+char		*ft_strdup(const char *source);
+void		start_simulation(t_simulation *sim);
+void		init_simulation(t_simulation *sim);
+void		single_coder(t_simulation *sim);
+void		cleanup_sim(t_simulation *sim);
+void		*coder_routine(void *arg);
+void		*monitor_routine(void *arg);
+long		get_time_now(t_coder *coder);
+int			is_stopped(t_coder *coder);
+void		check_burnout(t_simulation *sim);
+void		perform_work_cycle(t_coder *coder);
+void		release_dongles(t_coder *coder);
+int			wait_for_dongles(t_coder *coder, int lo, int hi);
+int			take_dongles_and_log(t_coder *coder);
+int			heap_push(t_dongle *d, int coder_id, long priority);
+t_waitnode	*heap_peek_min(t_dongle *d);
+int			heap_pop_min(t_dongle *d);
+void		heap_sift_up(t_dongle *d, int idx);
+void		heap_sift_down(t_dongle *d, int idx);
 
 #endif

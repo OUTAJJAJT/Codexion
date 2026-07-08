@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
 NAME = codexion
-SRCS = main.c parse.c sim.c thread.c work.c heap.c
+SRCS = main.c parse.c sim.c init.c thread.c burnout.c work.c dongle.c heap.c heap2.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

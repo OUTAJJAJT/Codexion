@@ -20,12 +20,12 @@ make
 
 ### Arguments
 - `number_of_coders`: Number of coders (1-N)
-- `time_to_burnout`: Milliseconds before burnout (must be > 0)
-- `time_to_compile`: Milliseconds to compile (must be > 0)
-- `time_to_debug`: Milliseconds to debug (must be > 0)
-- `time_to_refactor`: Milliseconds to refactor (must be > 0)
-- `number_of_compiles_required`: Compiles needed to complete (must be > 0)
-- `dongle_cooldown`: Milliseconds before dongle reuse (must be > 0)
+- `time_to_burnout`: Milliseconds before burnout (must be >= 0)
+- `time_to_compile`: Milliseconds to compile (must be >= 0)
+- `time_to_debug`: Milliseconds to debug (must be >= 0)
+- `time_to_refactor`: Milliseconds to refactor (must be >= 0)
+- `number_of_compiles_required`: Compiles needed to complete (must be >= 0)
+- `dongle_cooldown`: Milliseconds before dongle reuse (must be >= 0)
 - `scheduler`: Either "fifo" or "edf"
 
 ### Example
