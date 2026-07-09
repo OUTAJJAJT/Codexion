@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:41:15 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:41:16 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/09 18:01:01 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	*monitor_routine(void *arg)
 		if (all_done || sim->stop)
 			break ;
 		check_burnout(sim);
-		usleep(100);
+		usleep(5);
 	}
 	return (NULL);
 }

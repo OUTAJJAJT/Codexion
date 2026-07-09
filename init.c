@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:41:02 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:41:03 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/08 13:15:45 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	single_coder(t_simulation *sim)
 
 	coder = &sim->coders[0];
 	coder->last_compile_start_ms = 0;
-	usleep(coder->config->time_to_burnout * 1000);
+	usleep(coder->config->time_to_burnout * 5);
 	now = get_time_now(coder);
 	pthread_mutex_lock(&sim->print_mutex);
 	printf("%ld Coder %d burned out\n", now, coder->id);

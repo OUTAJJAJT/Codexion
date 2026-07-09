@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 18:15:10 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:14:30 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/09 15:07:45 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,18 +32,26 @@ static int	is_valid_number(char *str)
 	return (1);
 }
 
-static void	check_scheduler(char *str)
+static long	ft_atol(const char *str)
 {
-	if (strcmp(str, "fifo") != 0 && strcmp(str, "edf") != 0)
+	long	result;
+	int		sign;
+
+	result = 0;
+	sign = 1;
+	if (*str == '+')
+		str++;
+	while (*str >= '0' && *str <= '9')
 	{
-		printf("ERROR: the scheduler are wrong\n");
-		ft_error();
+		result = result * 10 + (*str - '0');
+		str++;
 	}
+	return (result * sign);
 }
 
 static void	validate_args(char **params)
 {
-	int (i), (num), (nm);
+	int (i), (num);
 	i = 0;
 	while (i < 7)
 	{
@@ -52,25 +60,40 @@ static void	validate_args(char **params)
 			printf("ERROR: the params are wrong\n");
 			ft_error();
 		}
-		nm = atoi(params[0]);
-		if (nm < 1)
-		{
-			printf("ERROR: the number of coders must be greater than 1\n");
-			ft_error();
-		}
 		num = atoi(params[i]);
-		if (num < 0)
+		if (num <= 0)
 		{
-			printf("ERROR: the time params must be greater than 0\n");
+			printf("ERROR: the number of coder or time params are wrong, \
+number of coder must be greater than 1 or equal and the time params \
+must be greater than 0\n");
 			ft_error();
 		}
 		i++;
 	}
-	check_scheduler(params[7]);
+	if (strcmp(params[7], "fifo") != 0 && strcmp(params[7], "edf") != 0)
+	{
+		printf("ERROR: the scheduler are wrong\n");
+		ft_error();
+	}
 }
 
 static void	fill_config(char **params, t_config *cfg)
 {
+	long	n;
+	int		i;
+
+	i = 0;
+	while (i < 7)
+	{
+		n = ft_atol(params[i]);
+		if (n > INT_MAX || n < INT_MIN)
+		{
+			printf("ERROR: the number is out of range\n");
+			ft_error();
+		}
+		i++;
+	}
+	i = 0;
 	cfg->number_of_coders = atoi(params[0]);
 	cfg->time_to_burnout = atoi(params[1]);
 	cfg->time_to_compile = atoi(params[2]);

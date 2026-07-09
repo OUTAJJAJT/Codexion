@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:45:09 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:45:10 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/09 14:23:02 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,8 @@ static int	cancel_wait(t_coder *coder, int lo, int hi)
 {
 	pthread_mutex_lock(&coder->sim->dongles[lo].mutex);
 	pthread_mutex_lock(&coder->sim->dongles[hi].mutex);
-	heap_pop_min(&coder->sim->dongles[lo]);
-	heap_pop_min(&coder->sim->dongles[hi]);
+	heap_remove(&coder->sim->dongles[lo], coder->id);
+	heap_remove(&coder->sim->dongles[hi], coder->id);
 	pthread_mutex_unlock(&coder->sim->dongles[hi].mutex);
 	pthread_mutex_unlock(&coder->sim->dongles[lo].mutex);
 	return (0);
@@ -74,10 +74,10 @@ int	wait_for_dongles(t_coder *coder, int lo, int hi)
 			break ;
 		pthread_mutex_unlock(&coder->sim->dongles[hi].mutex);
 		pthread_mutex_unlock(&coder->sim->dongles[lo].mutex);
-		usleep(100);
+		usleep(5);
 	}
-	heap_pop_min(&coder->sim->dongles[lo]);
-	heap_pop_min(&coder->sim->dongles[hi]);
+	heap_remove(&coder->sim->dongles[lo], coder->id);
+	heap_remove(&coder->sim->dongles[hi], coder->id);
 	coder->sim->dongles[coder->left_dongle_index].holder_id = coder->id;
 	coder->sim->dongles[coder->right_dongle_index].holder_id = coder->id;
 	pthread_mutex_unlock(&coder->sim->dongles[hi].mutex);
@@ -94,6 +94,7 @@ void	perform_work_cycle(t_coder *coder)
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_compile * 1000);
 	}
+	release_dongles(coder);
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);

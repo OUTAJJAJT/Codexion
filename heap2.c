@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:40:59 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:41:00 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/09 14:13:41 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,27 @@ int	heap_pop_min(t_dongle *d)
 	{
 		d->heap[0] = d->heap[d->heap_size];
 		heap_sift_down(d, 0);
+	}
+	return (1);
+}
+
+int	heap_remove(t_dongle *d, int coder_id)
+{
+	int	i;
+
+	if (d->heap_size == 0)
+		return (0);
+	i = 0;
+	while (i < d->heap_size && d->heap[i].coder_id != coder_id)
+		i++;
+	if (i == d->heap_size)
+		return (0);
+	d->heap_size--;
+	if (i < d->heap_size)
+	{
+		d->heap[i] = d->heap[d->heap_size];
+		heap_sift_down(d, i);
+		heap_sift_up(d, i);
 	}
 	return (1);
 }

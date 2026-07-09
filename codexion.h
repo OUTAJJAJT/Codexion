@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:41:27 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/08 11:41:28 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/09 16:46:46 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <pthread.h>
 # include <sys/time.h>
 # include <string.h>
+# include <limits.h>
 
 typedef struct s_simulation	t_simulation;
 
@@ -47,6 +48,7 @@ typedef struct s_coder
 	int				compile_count;
 	int				is_working;
 	long			last_compile_start_ms;
+	long			last_cycle_end_ms;
 	t_config		*config;
 	int				left_dongle_index;
 	int				right_dongle_index;
@@ -80,8 +82,6 @@ typedef struct s_simulation
 
 void		parse_args(int argc, char **argv, t_config *arguments);
 void		ft_error(void);
-int			ft_strcmp(const char *s1, const char *s2);
-int			ft_atoi(const char *ptr);
 char		*ft_strdup(const char *source);
 void		start_simulation(t_simulation *sim);
 void		init_simulation(t_simulation *sim);
@@ -99,6 +99,7 @@ int			take_dongles_and_log(t_coder *coder);
 int			heap_push(t_dongle *d, int coder_id, long priority);
 t_waitnode	*heap_peek_min(t_dongle *d);
 int			heap_pop_min(t_dongle *d);
+int			heap_remove(t_dongle *d, int coder_id);
 void		heap_sift_up(t_dongle *d, int idx);
 void		heap_sift_down(t_dongle *d, int idx);
 
