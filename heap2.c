@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:40:59 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 14:13:41 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/13 16:40:15 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,19 +32,6 @@ t_waitnode	*heap_peek_min(t_dongle *d)
 	if (d->heap_size == 0)
 		return (NULL);
 	return (&d->heap[0]);
-}
-
-int	heap_pop_min(t_dongle *d)
-{
-	if (d->heap_size == 0)
-		return (0);
-	d->heap_size--;
-	if (d->heap_size > 0)
-	{
-		d->heap[0] = d->heap[d->heap_size];
-		heap_sift_down(d, 0);
-	}
-	return (1);
 }
 
 int	heap_remove(t_dongle *d, int coder_id)

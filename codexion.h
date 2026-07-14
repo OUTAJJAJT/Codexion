@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:41:27 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 16:46:46 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/13 16:40:10 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,6 @@ int			wait_for_dongles(t_coder *coder, int lo, int hi);
 int			take_dongles_and_log(t_coder *coder);
 int			heap_push(t_dongle *d, int coder_id, long priority);
 t_waitnode	*heap_peek_min(t_dongle *d);
-int			heap_pop_min(t_dongle *d);
 int			heap_remove(t_dongle *d, int coder_id);
 void		heap_sift_up(t_dongle *d, int idx);
 void		heap_sift_down(t_dongle *d, int idx);

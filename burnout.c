@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/08 11:42:14 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 14:23:02 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/13 18:25:08 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ static int	is_burned(t_simulation *sim, int i)
 {
 	long	elapsed;
 
+	if (sim->coders[i].is_working)
+		return (0);
 	elapsed = get_time_now(&sim->coders[i])
 		- sim->coders[i].last_compile_start_ms;
 	if (elapsed < sim->config.time_to_burnout)
@@ -23,7 +25,7 @@ static int	is_burned(t_simulation *sim, int i)
 	sim->stop = 1;
 	pthread_mutex_unlock(&sim->stop_mutex);
 	pthread_mutex_lock(&sim->print_mutex);
-	printf("%ld %d burned out\n", get_time_now(&sim->coders[i]),
+	printf("%ld Coder %d burned out\n", get_time_now(&sim->coders[i]),
 		sim->coders[i].id);
 	pthread_mutex_unlock(&sim->print_mutex);
 	return (1);

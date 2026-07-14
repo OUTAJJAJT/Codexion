@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/08 11:45:09 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 14:23:02 by hiouzddo         ###   ########.fr       */
+/*   Created: 2026/07/11 13:30:25 by hiouzddo          #+#    #+#             */
+/*   Updated: 2026/07/13 18:32:01 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ void	perform_work_cycle(t_coder *coder)
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is compiling\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is compiling\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_compile * 1000);
 	}
@@ -98,14 +98,14 @@ void	perform_work_cycle(t_coder *coder)
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is debugging\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is debugging\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_debug * 1000);
 	}
 	if (!is_stopped(coder))
 	{
 		pthread_mutex_lock(&coder->sim->print_mutex);
-		printf("%ld %d is refactoring\n", get_time_now(coder), coder->id);
+		printf("%ld Coder %d is refactoring\n", get_time_now(coder), coder->id);
 		pthread_mutex_unlock(&coder->sim->print_mutex);
 		usleep(coder->config->time_to_refactor * 1000);
 	}

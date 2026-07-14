@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/08 11:40:47 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 18:05:10 by hiouzddo         ###   ########.fr       */
+/*   Created: 2026/07/11 13:27:47 by hiouzddo          #+#    #+#             */
+/*   Updated: 2026/07/14 11:29:33 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ static void	log_and_set(t_coder *coder)
 	coder->last_compile_start_ms = get_time_now(coder);
 	pthread_mutex_unlock(&coder->sim->stop_mutex);
 	pthread_mutex_lock(&coder->sim->print_mutex);
-	printf("%ld %d has taken a dongle\n", get_time_now(coder), coder->id);
-	printf("%ld %d has taken a dongle\n", get_time_now(coder), coder->id);
+	printf("%ld Coder %d has taken a dongle\n", get_time_now(coder), coder->id);
+	printf("%ld Coder %d has taken a dongle\n", get_time_now(coder), coder->id);
 	pthread_mutex_unlock(&coder->sim->print_mutex);
 }
 

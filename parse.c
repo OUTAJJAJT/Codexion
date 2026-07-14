@@ -6,7 +6,7 @@
 /*   By: hiouzddo <hiouzddo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 18:15:10 by hiouzddo          #+#    #+#             */
-/*   Updated: 2026/07/09 15:07:45 by hiouzddo         ###   ########.fr       */
+/*   Updated: 2026/07/14 11:37:45 by hiouzddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static void	validate_args(char **params)
 {
 	int (i), (num);
 	i = 0;
-	while (i < 7)
+	while (i < 6)
 	{
 		if (!is_valid_number(params[i]))
 		{
@@ -70,9 +70,10 @@ must be greater than 0\n");
 		}
 		i++;
 	}
-	if (strcmp(params[7], "fifo") != 0 && strcmp(params[7], "edf") != 0)
+	num = atoi(params[6]);
+	if (num < 0)
 	{
-		printf("ERROR: the scheduler are wrong\n");
+		printf("ERROR: number dongle_cooldown must be greater than 0\n");
 		ft_error();
 	}
 }
@@ -114,6 +115,11 @@ void	parse_args(int argc, char **argv, t_config *cfg)
 		ft_error();
 	}
 	params = argv + 1;
+	if (strcmp(params[7], "fifo") != 0 && strcmp(params[7], "edf") != 0)
+	{
+		printf("ERROR: the scheduler are wrong\n");
+		ft_error();
+	}
 	validate_args(params);
 	fill_config(params, cfg);
 }

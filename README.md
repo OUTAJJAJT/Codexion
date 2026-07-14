@@ -32,6 +32,12 @@ make
 ```bash
 ./codexion 4 500 100 100 100 2 10 fifo
 ```
+### Run with Data Rease test
+```
+cc -Wall -Wextra -Werror -pthread -fsanitize=thread -g -o codexion_tsan *.c
+./codexion_tsan 4 500 100 100 100 2 10 fifo
+
+```
 
 ## Blocking Cases Handled
 
